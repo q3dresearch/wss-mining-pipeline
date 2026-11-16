@@ -1,13 +1,15 @@
 # Field shape verified against the live service on 2026-09-04.
-# GID WINDOWS GO STALE, AND THIS IS THE THIRD TIME, about a month after the
-# second. Re-based 2026-10-23: the layer now runs 8,211,619 - 8,242,224 (30,606
-# rows), roughly 1,000,000 above the 7.2M windows below, which is why the 2026-10-04
-# run quarantined five windows as too_small and one as over the 10,000 cap.
-# Counted before committing: 5,381 / 6,000 / 6,000 / 6,000 / 6,000 / 1,225, the last
-# open-ended so growth lands there. Gids are dense (6,000 gids held 6,000 rows),
-# so the windows are even. EXPECT IT AGAIN: a window written by hand against a
-# number that gets reassigned is a clock, not a design. The durable fix is an
-# engine feature that computes the windows from min/max at run time.
+# GID WINDOWS GO STALE, AND THIS IS THE FOURTH TIME. Re-based 2026-11-16: the layer
+# now runs 8,701,486 - 8,732,094 (30,609 rows, dense), about 480,000 above the 8.2M
+# windows used since 2026-10-23, which is why the 2026-11-04 run quarantined five
+# windows as too_small and one as over the 10,000 cap. Counted before committing:
+# 5,514 / 6,000 / 6,000 / 6,000 / 6,000 / 1,095 (sum 30,609 = the layer count), the
+# last open-ended so growth lands there. The 2026-10-23 re-base lasted 12 days (it
+# broke by the 2026-11-04 run). EXPECT IT AGAIN.
+#
+# THE ONE BEFORE THAT (third time): re-based 2026-10-23 to 8,211,619 - 8,242,224.
+#
+# The durable fix is an engine feature that computes the windows from min/max at run time.
 #
 # THE ONE BEFORE THAT (second time): The layer was rebuilt and
 # every gid reassigned: windows written for <7,150,000 .. >=7,168,000 now sit
@@ -69,17 +71,17 @@ notes: >-
 storage: git
 
 endpoints:
-  - url: "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Industry_and_Mining/MapServer/3/query?where=gid%3C8217000&outFields=gid%2Ctenid%2Cholder1%2Choldercnt%2Clegal_area%2Cunit_of_me%2Cextract_da&returnGeometry=false&f=json"
+  - url: "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Industry_and_Mining/MapServer/3/query?where=gid%3C8707000&outFields=gid%2Ctenid%2Cholder1%2Choldercnt%2Clegal_area%2Cunit_of_me%2Cextract_da&returnGeometry=false&f=json"
     delay_seconds: 2
-  - url: "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Industry_and_Mining/MapServer/3/query?where=gid%3E%3D8217000+AND+gid%3C8223000&outFields=gid%2Ctenid%2Cholder1%2Choldercnt%2Clegal_area%2Cunit_of_me%2Cextract_da&returnGeometry=false&f=json"
+  - url: "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Industry_and_Mining/MapServer/3/query?where=gid%3E%3D8707000+AND+gid%3C8713000&outFields=gid%2Ctenid%2Cholder1%2Choldercnt%2Clegal_area%2Cunit_of_me%2Cextract_da&returnGeometry=false&f=json"
     delay_seconds: 2
-  - url: "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Industry_and_Mining/MapServer/3/query?where=gid%3E%3D8223000+AND+gid%3C8229000&outFields=gid%2Ctenid%2Cholder1%2Choldercnt%2Clegal_area%2Cunit_of_me%2Cextract_da&returnGeometry=false&f=json"
+  - url: "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Industry_and_Mining/MapServer/3/query?where=gid%3E%3D8713000+AND+gid%3C8719000&outFields=gid%2Ctenid%2Cholder1%2Choldercnt%2Clegal_area%2Cunit_of_me%2Cextract_da&returnGeometry=false&f=json"
     delay_seconds: 2
-  - url: "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Industry_and_Mining/MapServer/3/query?where=gid%3E%3D8229000+AND+gid%3C8235000&outFields=gid%2Ctenid%2Cholder1%2Choldercnt%2Clegal_area%2Cunit_of_me%2Cextract_da&returnGeometry=false&f=json"
+  - url: "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Industry_and_Mining/MapServer/3/query?where=gid%3E%3D8719000+AND+gid%3C8725000&outFields=gid%2Ctenid%2Cholder1%2Choldercnt%2Clegal_area%2Cunit_of_me%2Cextract_da&returnGeometry=false&f=json"
     delay_seconds: 2
-  - url: "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Industry_and_Mining/MapServer/3/query?where=gid%3E%3D8235000+AND+gid%3C8241000&outFields=gid%2Ctenid%2Cholder1%2Choldercnt%2Clegal_area%2Cunit_of_me%2Cextract_da&returnGeometry=false&f=json"
+  - url: "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Industry_and_Mining/MapServer/3/query?where=gid%3E%3D8725000+AND+gid%3C8731000&outFields=gid%2Ctenid%2Cholder1%2Choldercnt%2Clegal_area%2Cunit_of_me%2Cextract_da&returnGeometry=false&f=json"
     delay_seconds: 2
-  - url: "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Industry_and_Mining/MapServer/3/query?where=gid%3E%3D8241000&outFields=gid%2Ctenid%2Cholder1%2Choldercnt%2Clegal_area%2Cunit_of_me%2Cextract_da&returnGeometry=false&f=json"
+  - url: "https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services/Industry_and_Mining/MapServer/3/query?where=gid%3E%3D8731000&outFields=gid%2Ctenid%2Cholder1%2Choldercnt%2Clegal_area%2Cunit_of_me%2Cextract_da&returnGeometry=false&f=json"
     delay_seconds: 2
 gates:
   expect_status: 200
