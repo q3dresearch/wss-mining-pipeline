@@ -1,10 +1,1 @@
-{
-  "cadence": "monthly",
-  "completed_at": "2026-11-16T09:14:45Z",
-  "outcomes": {
-    "changed": 12,
-    "first_capture": 6
-  },
-  "shard": "1/1",
-  "sources": 2
-}
+{"cadence":"monthly","sources_planned":2,"completed_at":"2026-12-04T11:00:57Z","run_id":"47321011730","workflow":"capture-monthly"}
